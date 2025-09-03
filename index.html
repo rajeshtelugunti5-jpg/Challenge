@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>General Store Grocery Dashboard</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0; background: #f4f4f4; color: #333;
+  }
+  header {
+    background-color: #2E8B57;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+  .container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .products, .cart {
+    background: white;
+    padding: 1rem 2rem 2rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    flex: 1 1 300px;
+  }
+  h2 {
+    border-bottom: 2px solid #2E8B57;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .product label {
+    flex: 1;
+  }
+  .product input[type="number"] {
+    width: 60px;
+    margin-left: 10px;
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .product button {
+    background-color: #2E8B57;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .product button:hover {
+    background-color: #246B45;
+  }
+  .cart-items {
+    margin-bottom: 1rem;
+  }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .cart-item span {
+    flex: 1;
+  }
+  .total {
+    font-weight: bold;
+    text-align: right;
+    margin-top: 1rem;
+  }
+  button#clearCart {
+    background-color: #c0392b;
+    margin-top: 1rem;
+    width: 100%;
+  }
+  button#clearCart:hover {
+    background-color: #922b21;
+  }
+  @media (max-width: 700px) {
+    .container {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>General Store Grocery Dashboard</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0; background: #f4f4f4; color: #333;
+  }
+  header {
+    background-color: #2E8B57;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+  .container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .products, .cart {
+    background: white;
+    padding: 1rem 2rem 2rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    flex: 1 1 300px;
+  }
+  h2 {
+    border-bottom: 2px solid #2E8B57;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .product label {
+    flex: 1;
+  }
+  .product input[type="number"] {
+    width: 60px;
+    margin-left: 10px;
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .product button {
+    background-color: #2E8B57;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .product button:hover {
+    background-color: #246B45;
+  }
+  .cart-items {
+    margin-bottom: 1rem;
+  }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .cart-item span {
+    flex: 1;
+  }
+  .total {
+    font-weight: bold;
+    text-align: right;
+    margin-top: 1rem;
+  }
+  button#clearCart {
+    background-color: #c0392b;
+    margin-top: 1rem;
+    width: 100%;
+  }
+  button#clearCart:hover {
+    background-color: #922b21;
+  }
+  @media (max-width: 700px) {
+    .container {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>General Store Grocery Dashboard</header>
+
+<div class="container">
+  <div class="products">
+    <h2>Products</h2>
+    <div class="product">
+      <label for="appleQty">Apple ($1.20/kg)</label>
+      <input type="number" id="appleQty" min="0" value="0" />
+      <button onclick="addToCart('Apple', 1.20, 'appleQty')">Add</button>
+    </div>
+    <div class="product">
+      <label for="milkQty">Milk ($0.89/liter)</label>
+      <input type="number" id="milkQty" min="0" value="0" />
+      <button onclick="addToCart('Milk', 0.89, 'milkQty')">Add</button>
+    </div>
+    <div class="product">
+      <label for="breadQty">Bread ($2.00/loaf)</label>
+      <input type="number" id="breadQty" min="0" value="0" />
+      <button onclick="addToCart('Bread', 2.00, 'breadQty')">Add</button>
+    </div>
+    <div class="product">
+      <label for="riceQty">Rice ($0.75/kg)</label>
+      <input type="number" id="riceQty" min="0" value="0" />
+      <button onclick="addToCart('Rice', 0.75, 'riceQty')">Add</button>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>Shopping Cart</h2>
+    <div id="cartItems" class="cart-items">No items in cart.</div>
+    <div class="total" id="cartTotal">Total: $0.00</div>
+    <button id="clearCart" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<script>
+  const cart = {};
+
+  function addToCart(itemName, price, qtyInputId) {
+    const qtyInput = document.getElementById(qtyInputId);
+    const quantity = parseInt(qtyInput.value);
+    if (!quantity || quantity <= 0) {
+      alert('Please enter a valid quantity for ' + itemName);
+      return;
+    }
+    if (cart[itemName]) {
+      cart[itemName].quantity += quantity;
+    } else {
+      cart[itemName] = { price: price, quantity: quantity };
+    }
+    qtyInput.value = 0;
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalDiv = document.getElementById('cartTotal');
+    cartItemsDiv.innerHTML = '';
+    let total = 0;
+    const items = Object.keys(cart);
+    if (items.length === 0) {
+      cartItemsDiv.textContent = 'No items in cart.';
+      cartTotalDiv.textContent = 'Total: $0.00';
+      return;
+    }
+    items.forEach(item => {
+      const itemTotal = cart[item].price * cart[item].quantity;
+      total += itemTotal;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <span>${item} x${cart[item].quantity}</span>
+        <span>$${itemTotal.toFixed(2)}</span>
+      `;
+      cartItemsDiv.appendChild(div);
+    });
+    cartTotalDiv.textContent = 'Total: $' + total.toFixed(2);
+  }
+
+  function clearCart() {
+    if (confirm('Are you sure you want to clear the cart?')) {
+      for (let key in cart) {
+        delete cart[key];
+      }
+      updateCartUI();
+    }
+  }
+
+  updateCartUI(); // Initialize UI
+</script>
+
+</body>
+</html>
+
+<header>General Store Grocery Dashboard</header>
+
+<div class="container">
+  <div class="products">
+    <h2>Products</h2>
+    <div class="product">
+      <label for="appleQty">Apple ($1.20/kg)</label>
+      <input type="number" id="appleQty" min="0" value="0" />
+      <button onclick="addToCart('Apple', 1.20, 'appleQty')">Add</button>
+    </div>
+    <div class="product">
+      <label for="milkQty">Milk ($0.89/liter)</label>
+      <input type="number" id="milkQty" min="0" value="0" />
+      <button onclick="addToCart('Milk', 0.89, 'milkQty')">Add</button>
+    </div>
+    <div class="product">
+      <label for="breadQty">Bread ($2.00/loaf)</label>
+      <input type="number" id="breadQty" min="0" value="0" />
+      <button onclick="addToCart('Bread', 2.00, 'breadQty')">Add</button>
+    </div>
+    <div class="product">
+      <label for="riceQty">Rice ($0.75/kg)</label>
+      <input type="number" id="riceQty" min="0" value="0" />
+      <button onclick="addToCart('Rice', 0.75, 'riceQty')">Add</button>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>Shopping Cart</h2>
+    <div id="cartItems" class="cart-items">No items in cart.</div>
+    <div class="total" id="cartTotal">Total: $0.00</div>
+    <button id="clearCart" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<script>
+  const cart = {};
+
+  function addToCart(itemName, price, qtyInputId) {
+    const qtyInput = document.getElementById(qtyInputId);
+    const quantity = parseInt(qtyInput.value);
+    if (!quantity || quantity <= 0) {
+      alert('Please enter a valid quantity for ' + itemName);
+      return;
+    }
+    if (cart[itemName]) {
+      cart[itemName].quantity += quantity;
+    } else {
+      cart[itemName] = { price: price, quantity: quantity };
+    }
+    qtyInput.value = 0;
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalDiv = document.getElementById('cartTotal');
+    cartItemsDiv.innerHTML = '';
+    let total = 0;
+    const items = Object.keys(cart);
+    if (items.length === 0) {
+      cartItemsDiv.textContent = 'No items in cart.';
+      cartTotalDiv.textContent = 'Total: $0.00';
+      return;
+    }
+    items.forEach(item => {
+      const itemTotal = cart[item].price * cart[item].quantity;
+      total += itemTotal;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <span>${item} x${cart[item].quantity}</span>
+        <span>$${itemTotal.toFixed(2)}</span>
+      `;
+      cartItemsDiv.appendChild(div);
+    });
+    cartTotalDiv.textContent = 'Total: $' + total.toFixed(2);
+  }
+
+  function clearCart() {
+    if (confirm('Are you sure you want to clear the cart?')) {
+      for (let key in cart) {
+        delete cart[key];
+      }
+      updateCartUI();
+    }
+  }
+
+  updateCartUI(); // Initialize UI
+</script>
+
+</body>
+</html>
